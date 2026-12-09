@@ -4,14 +4,16 @@ CREATE TABLE users (
     id INTEGER PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
-    age INTEGER
+    age INTEGER,
+    bio TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE messages (
     id INTEGER PRIMARY KEY,
     sender_id INTEGER NOT NULL REFERENCES users(id),
     message TEXT NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT current_timestamp
+    created_at TIMESTAMP NOT NULL DEFAULT current_timestamp,
+    edited INTEGER NOT NULL DEFAULT 0
 );
 
 -- Fictional accounts and posts for the campus board.

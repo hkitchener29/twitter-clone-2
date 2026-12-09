@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ author.username }}{% endblock %}
+{% block content %}
+  <h2>{{ author.username }}</h2>
+  <p>{% if author.bio %}{{ author.bio }}{% else %}No description yet.{% endif %}</p>
+
+  {% if is_owner %}
+  <form method="post" action="/profile/{{ author.username | urlencode }}">
+    <label>About me <textarea name="bio">{{ author.bio }}</textarea></label>
+    <button type="submit">Save</button>
+  </form>
+  {% endif %}
+
+  <h3>Recent posts</h3>
+  {% for m in messages %}
+  <article data-message-id="{{ m.id }}">
+    <strong>{{ author.username }}</strong>
+    <p>{{ m.message }}</p>
+    <time datetime="{{ m.created_at }}">{{ m.created_at }}</time>
+    {% if m.edited %}<em>(edited)</em>{% endif %}
+  </article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
+{% endblock %}

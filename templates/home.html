@@ -1,11 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
 {% block content %}
+  <form method="get" action="/">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search posts">
+    <button type="submit">Search</button>
+  </form>
+
   {% for m in messages %}
-  <article data-message-id="{{ m.id }}">
-    <strong>{{ m.username }}</strong>
+    <article data-message-id="{{ m.id }}">
+    <strong><a href="/profile/{{ m.username | urlencode }}">{{ m.username }}</a></strong>
     <p>{{ m.message }}</p>
     <time datetime="{{ m.created_at }}">{{ m.created_at }}</time>
+    {% if m.edited %}<em>(edited)</em>{% endif %}
+    {% if user and user.id == m.sender_id %}
+      <a href="/edit/{{ m.id }}">Edit</a>
+      <form method="post" action="/delete/{{ m.id }}" style="display:inline">
+        <button type="submit">Delete</button>
+      </form>
+    {% endif %}
   </article>
+  {% else %}
+    <p>{% if q %}No posts match "{{ q }}".{% else %}No posts yet.{% endif %}</p>
   {% endfor %}
 {% endblock %}

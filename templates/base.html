@@ -12,6 +12,7 @@
     <a href="/">Home</a>
     {% if user %}
       <a href="/create_message">New post</a>
+      <a href="/profile/{{ user.username | urlencode }}">My profile</a>
       <a href="/logout">Log out</a>
     {% else %}
       <a href="/create_user">Sign up</a>
