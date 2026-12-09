@@ -1,1 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Create Message{% endblock %}
+{% block content %}
+  <h2>Create Message</h2>
+  <form method="post" action="/create_message">
+    <label>Message <textarea name="message" required></textarea></label>
+    <button type="submit">Create Message</button>
+  </form>
+{% endblock %}
 <!-- Extend base.html and add this page’s heading and content. -->

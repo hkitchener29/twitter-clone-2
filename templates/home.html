@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  {% for m in messages %}
+  <article data-message-id="{{ m.id }}">
+    <strong>{{ m.username }}</strong>
+    <p>{{ m.message }}</p>
+    <time datetime="{{ m.created_at }}">{{ m.created_at }}</time>
+  </article>
+  {% endfor %}
+{% endblock %}
