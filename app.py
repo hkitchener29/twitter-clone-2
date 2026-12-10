@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 import sqlite3
+import os
 from fastapi import FastAPI, Request, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -33,7 +34,10 @@ def create_app(database_path="social.db"):
         yield
 
     app = FastAPI(lifespan=lifespan)
-    app.add_middleware(SessionMiddleware, secret_key="change-this-to-any-long-random-string")
+    app.add_middleware(
+        SessionMiddleware,
+        secret_key=os.environ.get("SESSION_SECRET", "local-dev-secret"),
+    )
     app.state.database_path = Path(database_path).resolve()
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     templates = Jinja2Templates(directory=HERE / "templates")
