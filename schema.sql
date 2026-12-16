@@ -18,7 +18,7 @@ CREATE TABLE messages (
 
 -- Fictional accounts and posts for the campus board.
 INSERT INTO users (username, password, age) VALUES
-    ('Sophie', 'acorn', 19),
+    ('Bob', 'acorn', 19),
     ('Olivia', 'thistle', 21),
     ('Paige', 'poppy', 18);
 
