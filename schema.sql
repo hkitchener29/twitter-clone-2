@@ -18,9 +18,9 @@ CREATE TABLE messages (
 
 -- Fictional accounts and posts for the campus board.
 INSERT INTO users (username, password, age) VALUES
-    ('quail', 'acorn', 19),
-    ('wren', 'thistle', 21),
-    ('finch', 'poppy', 18);
+    ('Sophie', 'acorn', 19),
+    ('Olivia', 'thistle', 21),
+    ('Paige', 'poppy', 18);
 
 INSERT INTO messages (sender_id, message, created_at) VALUES
     (2, 'Anyone going to tea at the Ath?', '2026-11-23 12:10:00'),
